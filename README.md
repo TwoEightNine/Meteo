@@ -1,8 +1,8 @@
-# ESP32-C6 Meteo Touch Station
+# ESP32-C6 Indoor Weather Station and CO2 Monitor
 
-Touch-controlled indoor climate station firmware for an ESP32-C6 and a 3.5-inch ILI9486 display. The 480x320 dashboard shows indoor and external temperature, humidity, CO2, pressure, and battery state without physical buttons.
+Meteo Touch Station is Arduino firmware for a DIY indoor weather station and air quality (CO2) monitor, built on an ESP32-C6 with a 3.5-inch ILI9486 touch screen. The 480x320 dashboard shows indoor and external temperature, humidity, CO2, air pressure, and battery state without physical buttons. It works fully offline, with no Wi-Fi, cloud, or account.
 
-<img src="photo.jpg" alt="ESP32-C6 Meteo Touch Station" width="600">
+<img src="esp32-c6-co2-weather-station.jpg" alt="ESP32-C6 weather station and CO2 monitor with a touch screen showing temperature, humidity, pressure, and CO2" width="600">
 
 ## Features
 
@@ -90,7 +90,13 @@ Demo values and the external-temperature switching threshold are also configurab
 
 ## Build and Upload
 
-1. Clone or download the repository.
+1. Clone the repository into a folder named `meteo_touch`, because Arduino requires the folder name to match the sketch name:
+
+   ```sh
+   git clone https://github.com/TwoEightNine/esp32-c6-co2-weather-station.git meteo_touch
+   ```
+
+   If you download a ZIP instead, rename the extracted folder to `meteo_touch`.
 2. Install the libraries listed above in Arduino IDE.
 3. Open `meteo_touch.ino`.
 4. Select an ESP32-C6 board, such as ESP32-C6-DevKitC-1.
@@ -110,6 +116,28 @@ Each physical touch panel should be calibrated before normal use:
 
 See [Touch calibration](DOCS.md#touch-calibration) for the complete procedure and diagnostics.
 
+## FAQ
+
+### Which display does it work with?
+
+The LCDWiki 3.5-inch RPi Display with an ILI9486 controller and XPT2046 resistive touch, used in 480x320 landscape orientation. The driver is written for this adapter's padded 16-bit SPI transfers, so other ILI9486 modules may not work unchanged.
+
+### Does it need Wi-Fi or a cloud service?
+
+No. All readings are taken and displayed on the device.
+
+### Which CO2 sensor does it use?
+
+The MH-Z19B, 5000 ppm variant, connected over UART.
+
+### Is the external temperature sensor required?
+
+No. The DS18B20 is optional.
+
+### Why is there a placeholder instead of a CO2 value at startup?
+
+Each value stays as a placeholder until its sensor returns a valid sample. Initial MH-Z19B readings of exactly 400 or 500 ppm are ignored as startup values.
+
 ## License
 
-This project is licensed under the [GNU General Public License version 3](https://www.gnu.org/licenses/gpl-3.0.en.html). Distributed modified versions must provide their corresponding source under the same license terms.
+This project is licensed under the [GNU General Public License version 3](LICENSE). Distributed modified versions must provide their corresponding source under the same license terms.
