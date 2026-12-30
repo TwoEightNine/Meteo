@@ -93,7 +93,7 @@ Demo values and the external-temperature switching threshold are also configurab
 1. Clone the repository into a folder named `meteo_touch`, because Arduino requires the folder name to match the sketch name:
 
    ```sh
-   git clone https://github.com/TwoEightNine/esp32-c6-co2-weather-station.git meteo_touch
+   git clone https://github.com/TwoEightNine/Meteo.git meteo_touch
    ```
 
    If you download a ZIP instead, rename the extracted folder to `meteo_touch`.
